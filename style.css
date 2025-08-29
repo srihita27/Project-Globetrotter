@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at bottom, #0f0c29, #302b63, #24243e);
+  color: white;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  animation: twinkle 60s linear infinite;
+  z-index: 0;
+}
+
+@keyframes twinkle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1000px); }
+}
+
+.container {
+  z-index: 1;
+  text-align: center;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: #00f5d4;
+  text-shadow: 0 0 20px #00f5d4, 0 0 40px #00bbf9;
+}
+
+.carousel {
+  width: 300px;   /* tighter carousel width */
+  height: 380px;
+  position: relative;
+  margin: auto;
+  perspective: 1200px;
+}
+
+.carousel-track {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 1s ease; /* smooth movement */
+}
+
+.card {
+  position: absolute;
+  width: 240px;
+  height: 340px;
+  top: 20px;
+  left: 30px;   /* smaller offset */
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0,255,255,0.3);
+  overflow: hidden;
+  transition: transform 1s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px #00f5d4, 0 0 50px #00bbf9;
+}
+
+.card img {
+  width: 100%;
+  height: 55%;
+  object-fit: cover;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  padding: 10px;
+  color: #fdfdfd;
+  text-shadow: 0 0 10px #00f5d4;
+}
+
+.itinerary {
+  list-style: none;
+  font-size: 0.9rem;
+  padding: 8px 15px;
+  text-align: left;
+  color: #d0f5ff;
+}
+
+.itinerary li {
+  margin: 4px 0;
+  text-shadow: 0 0 5px #00bbf9;
+}
+
+.nav-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.nav-buttons button {
+  background: rgba(0, 255, 255, 0.1);
+  border: 2px solid #00f5d4;
+  color: #00f5d4;
+  font-size: 1.5rem;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.nav-buttons button:hover {
+  background: #00f5d4;
+  color: #0f0c29;
+  box-shadow: 0 0 20px #00bbf9, 0 0 40px #00f5d4;
+}
